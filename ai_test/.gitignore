@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+app/__pycache__/
+app/static/__pycache__/
+app/templates/__pycache__/
+models/
+data/
+.DS_Store

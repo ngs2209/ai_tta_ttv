@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generated Videos</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Generated Videos</h1>
+        <p>Play videos directly in the browser or download them from the list below.</p>
+        <p><a href="/">Back to generator</a></p>
+      </header>
+
+      {% if videos %}
+      <div class="video-grid">
+        {% for video in videos %}
+        <div class="video-card">
+          <h3>{{ video.name }}</h3>
+          <p><strong>Folder:</strong> {{ video.folder }}</p>
+          <video controls preload="metadata">
+            <source src="{{ video.path }}" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <p><a href="{{ video.path }}" target="_blank">Open / download</a></p>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="status-box">
+        <p>No generated videos found yet. Create one first and then refresh this page.</p>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+Options -MultiViews
+Options -Indexes
+
+RewriteEngine On
+RewriteBase /ai/
+
+# Proxy /ai-api/* to backend Python services
+RewriteRule ^../ai-api/llm/(.*)$ http://127.0.0.1:8003/$1 [P,L]
+RewriteRule ^../ai-api/stt/(.*)$ http://127.0.0.1:8001/$1 [P,L]
+RewriteRule ^../ai-api/tts/(.*)$ http://127.0.0.1:8002/$1 [P,L]
+RewriteRule ^../ai-api/pipeline/(.*)$ http://127.0.0.1:8000/$1 [P,L]
+
+# SPA fallback
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]

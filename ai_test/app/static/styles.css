@@ -1,0 +1,105 @@
+body {
+  font-family: Inter, system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 180px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #020617;
+  color: #e2e8f0;
+  padding: 16px;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.status-box,
+.output-box {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #111827;
+  border: 1px solid #334155;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input[type="checkbox"] {
+  margin-right: 12px;
+}
+
+small {
+  color: #94a3b8;
+}
+
+a {
+  color: #60a5fa;
+}
+
+.small-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.video-card {
+  padding: 18px;
+  border-radius: 14px;
+  background: #111827;
+  border: 1px solid #334155;
+}
+
+.video-card h3 {
+  margin-top: 0;
+}
+
+.video-card video {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: black;
+}

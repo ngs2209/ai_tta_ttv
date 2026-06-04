@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local AI Video Pipeline</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Local AI Video Pipeline</h1>
+        <p>Enter a short script, generate narration, AI scenes, and a 720p MP4 video locally.</p>
+      </header>
+
+      <label for="text-input">Text script</label>
+      <textarea id="text-input" placeholder="Describe the scene and narration here..."></textarea>
+      <label for="style-input">Optional image style prompt</label>
+      <input id="style-input" type="text" placeholder="Default: realistic cinematic scene, photorealistic, natural lighting, 16:9" />
+      <div style="margin-top: 14px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <label><input type="checkbox" id="low-vram" checked /> Low VRAM mode</label>
+        <button id="generate-btn">Generate video</button>
+      </div>
+      <div style="margin-top: 12px;">
+        <a class="small-link" href="/videos">View generated videos</a>
+      </div>
+
+      <div class="status-box">
+        <h2>Status</h2>
+        <div id="status">Ready. Enter text and click Generate.</div>
+      </div>
+
+      <div class="output-box" id="output" style="display: none;">
+        <h2>Result</h2>
+        <p id="message"></p>
+        <a id="video-link" href="#" target="_blank">Download final.mp4</a>
+      </div>
+    </div>
+
+    <script>
+      const statusEl = document.getElementById('status');
+      const outputEl = document.getElementById('output');
+      const messageEl = document.getElementById('message');
+      const linkEl = document.getElementById('video-link');
+      const button = document.getElementById('generate-btn');
+
+      button.addEventListener('click', async () => {
+        const text = document.getElementById('text-input').value.trim();
+        const style = document.getElementById('style-input').value.trim();
+        const lowVram = document.getElementById('low-vram').checked;
+        if (!text) {
+          statusEl.textContent = 'Please enter a text script before generating.';
+          return;
+        }
+        statusEl.textContent = 'Sending request... this may take a few minutes on first run.';
+        outputEl.style.display = 'none';
+        button.disabled = true;
+        button.textContent = 'Generating...';
+
+        try {
+          const response = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, style: style || null, low_vram: lowVram })
+          });
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.detail || 'Failed to generate video');
+          }
+          statusEl.textContent = 'Video generated successfully.';
+          messageEl.textContent = result.message;
+          linkEl.href = result.video_path;
+          linkEl.textContent = 'Download final.mp4';
+          outputEl.style.display = 'block';
+        } catch (err) {
+          statusEl.textContent = 'Error: ' + err.message;
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Generate video';
+        }
+      });
+    </script>
+  </body>
+</html>
